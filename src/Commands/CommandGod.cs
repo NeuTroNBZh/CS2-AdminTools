@@ -1,6 +1,7 @@
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API.Modules.Commands;
+using WallhackPluginCS2.Modules;
 
 namespace WallhackPluginCS2.Commands;
 
@@ -41,6 +42,8 @@ public class CommandGod
 
         if (activated)
             Globals.GodPlayers.Add(target);
+        else
+            God.ResetPlayer(target);
 
         if (isSelf)
         {

@@ -57,7 +57,7 @@ Add admins in `csgo/addons/counterstrikesharp/configs/admins.json`:
 {
   "YourName": {
     "identity": "STEAM_0:0:XXXXXXXX",
-    "flags": ["@css/generic", "@css/rcon"]
+    "flags": ["@css/cheats", "@css/rcon"]
   }
 }
 ```
@@ -66,7 +66,7 @@ Add admins in `csgo/addons/counterstrikesharp/configs/admins.json`:
 
 | Flag | Commands |
 |---|---|
-| `@css/generic` | All commands below except `!rcon` |
+| `@css/cheats` | All commands below except `!rcon` (`@css/generic` before; an existing config file keeps its value) |
 | `@css/rcon` | `!rcon` |
 
 ---
@@ -107,7 +107,7 @@ Two modes (server-side, via the `InvisibleRevealOnMove` config key):
 !god [player]
 ```
 
-Toggles invincibility. Health is restored every server tick, preventing any lethal hit.
+Toggles invincibility. The player takes no damage, and health is restored every server tick.
 
 ---
 
@@ -201,7 +201,7 @@ Removes every privilege from every player at once. Broadcasts to all players (su
 !rcon <command>
 ```
 
-Executes a server console command. Blocked commands: `quit`, `exit`, `restart`.
+Executes a server console command. Every command is logged with the admin's name and SteamID. `quit`, `exit`, `restart`, `_restart` and `killserver` are blocked, also inside a line of several commands (`say x; quit`). This only prevents mistakes: give `@css/rcon` to trusted admins only.
 
 ---
 
@@ -252,7 +252,7 @@ csgo/addons/counterstrikesharp/configs/plugins/WallhackPluginCS2/WallhackPluginC
   "ColorCT_R": 0,
   "ColorCT_G": 100,
   "ColorCT_B": 255,
-  "CommandPermission": "@css/generic",
+  "CommandPermission": "@css/cheats",
   "RconPermission": "@css/rcon",
   "WallhackEnabled": true,
   "InvisibleEnabled": true,

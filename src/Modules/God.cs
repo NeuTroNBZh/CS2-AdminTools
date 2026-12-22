@@ -14,7 +14,12 @@ public class God
                 continue;
 
             var pawn = player.PlayerPawn?.Value;
-            if (pawn == null || !pawn.IsValid || pawn.Health >= pawn.MaxHealth)
+            if (pawn == null || !pawn.IsValid)
+                continue;
+
+            // Healing alone does not stop a hit that kills at once. Set again every tick: a respawn restores it.
+            pawn.TakesDamage = false;
+            if (pawn.Health >= pawn.MaxHealth)
                 continue;
 
             pawn.Health = pawn.MaxHealth;
@@ -39,8 +44,20 @@ public class God
         Globals.Plugin.AddCommand("god", "Toggle god mode for a player", CommandGod.OnGodCommand);
     }
 
+    public static void ResetPlayer(CCSPlayerController player)
+    {
+        var pawn = player.PlayerPawn?.Value;
+        if (pawn != null && pawn.IsValid)
+            pawn.TakesDamage = true;
+    }
+
     public static void Cleanup()
     {
+        foreach (var player in Globals.GodPlayers.ToList())
+        {
+            if (Util.IsPlayerValid(player))
+                ResetPlayer(player);
+        }
         Globals.GodPlayers.Clear();
     }
 }
