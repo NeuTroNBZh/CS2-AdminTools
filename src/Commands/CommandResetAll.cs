@@ -26,8 +26,8 @@ public class CommandResetAll
 
         Globals.Wallhackers.Clear();
         Globals.InvisiblePlayers.Clear();
-        Globals.GodPlayers.Clear();
-        Globals.SpeedPlayers.Clear();
+        God.Cleanup();
+        Speed.Cleanup();
         Globals.InfiniteMoneyPlayers.Clear();
 
         bool silent = SimpleAdminBridge.IsAdminSilent(caller!);

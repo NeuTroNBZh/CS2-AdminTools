@@ -30,7 +30,7 @@ public class WallhackConfig : BasePluginConfig
     public byte CTB { get; set; } = 255;
 
     [JsonPropertyName("CommandPermission")]
-    public string AdminPermission { get; set; } = "@css/generic";
+    public string AdminPermission { get; set; } = "@css/cheats";
 
     [JsonPropertyName("RconPermission")]
     public string RconPermission { get; set; } = "@css/rcon";
@@ -54,7 +54,7 @@ public class WallhackConfig : BasePluginConfig
 public class WallhackPluginCS2Core : BasePlugin, IPluginConfig<WallhackConfig>
 {
     public override string ModuleName => "Wallhack Plugin CS2";
-    public override string ModuleVersion => "2.3.2";
+    public override string ModuleVersion => typeof(WallhackPluginCS2Core).Assembly.GetName().Version?.ToString(3) ?? "unknown";
     public override string ModuleAuthor => "NeuTroNBZh";
 
     public WallhackConfig Config { get; set; } = new();
